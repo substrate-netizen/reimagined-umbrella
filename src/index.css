@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/* ---------------------------------------------------------------------------
+   Serenity Cloud brand themes — derived from /public/favicon.png + logo.png
+     Mark green:     #22c55e  (saturated emerald used for the cloud icon)
+     Mint accent:    #bbf7d0  (pale mint used for the lower swoosh)
+     Lifted (dark):  #4ade80  (the same mark, brightened for dark surfaces)
+   --------------------------------------------------------------------------- */
+
+@plugin "daisyui/theme" {
+  name: "serenity-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #fafaf9;
+  --color-base-200: #ececea;
+  --color-base-300: #d4d4d1;
+  --color-base-content: #0b0b0d;
+
+  --color-primary: #22c55e;
+  --color-primary-content: #052e16;
+  --color-secondary: #16a34a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #bbf7d0;
+  --color-accent-content: #14532d;
+  --color-neutral: #111113;
+  --color-neutral-content: #fafaf9;
+
+  --color-info: #38bdf8;
+  --color-info-content: #082f49;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "serenity-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0c0c0d;
+  --color-base-200: #161617;
+  --color-base-300: #1f1f21;
+  --color-base-content: #ececec;
+
+  --color-primary: #4ade80;
+  --color-primary-content: #052e16;
+  --color-secondary: #34d399;
+  --color-secondary-content: #042f1f;
+  --color-accent: #14532d;
+  --color-accent-content: #bbf7d0;
+  --color-neutral: #ececec;
+  --color-neutral-content: #0c0c0d;
+
+  --color-info: #38bdf8;
+  --color-info-content: #082f49;
+  --color-success: #4ade80;
+  --color-success-content: #052e16;
+  --color-warning: #fbbf24;
+  --color-warning-content: #2a1a02;
+  --color-error: #f87171;
+  --color-error-content: #2a0606;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Global typography + utilities ------------------------------------------- */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", sans-serif;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* `.font-mono` was originally a stylistic accent across the app (sidebar,
+   labels, KPIs, chips). The product now uses Poppins as the brand face, so
+   `.font-mono` falls through to the body stack and a separate `.font-code`
+   utility preserves a true monospace stack for logs, config blocks, code
+   inputs, and keyboard hints. */
+.font-mono {
+  font-family: inherit;
+}
+.font-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+@keyframes serenity-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+.serenity-pulse {
+  animation: serenity-pulse 1.6s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Interactive elements always show a pointer cursor. Disabled buttons opt
+   out and signal "not-allowed" instead. Anchors (Link/NavLink) and any
+   role-based custom interactive widgets are covered too. */
+button:not(:disabled),
+a,
+[role="button"]:not([aria-disabled="true"]),
+[role="link"],
+[role="menuitem"],
+[role="option"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Light-mode contrast lift ------------------------------------------------
+   The UI leans on text-base-content/{30..65} for labels, subtitles, and
+   captions. On the dark theme those low alphas read well against a near-
+   black surface; on the near-white light surface they collapse to faint
+   gray. These overrides bump the effective opacity only in light mode so
+   the same components stay legible on both themes. */
+
+[data-theme="serenity-light"] .text-base-content\/30 {
+  color: color-mix(in oklab, var(--color-base-content) 52%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/40 {
+  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/45 {
+  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/50 {
+  color: color-mix(in oklab, var(--color-base-content) 66%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/55 {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/60 {
+  color: color-mix(in oklab, var(--color-base-content) 74%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/65 {
+  color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+[data-theme="serenity-light"] .text-base-content\/70 {
+  color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
